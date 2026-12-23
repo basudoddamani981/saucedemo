@@ -14,26 +14,46 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Download project code
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Set up Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      # Step 3: Install Python dependencies
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest-playwright pytest-xdist
 
+      # Step 4: Install Chromium
       - name: Install browser
         run: python -m playwright install --with-deps chromium
 
+      # Step 5: Generate authentication state
+      - name: Generate authentication state
+        run: python scripts/generate_auth.py
+
+      # Step 6: Verify auth.json exists
+      - name: Verify authentication file
+        run: |
+          if [ -f auth.json ]; then
+            echo "Authentication file generated successfully"
+          else
+            echo "ERROR: auth.json not found"
+            exit 1
+          fi
+
+      # Step 7: Run Playwright tests in parallel
       - name: Run tests
         run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure
 
+      # Step 8: Upload traces when tests fail
       - name: Upload traces
         if: failure()
         uses: actions/upload-artifact@v4
