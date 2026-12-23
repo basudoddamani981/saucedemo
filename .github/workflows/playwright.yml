@@ -32,7 +32,7 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Run tests
-        run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure --headless
+        run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure
 
       - name: Upload traces
         if: failure()
