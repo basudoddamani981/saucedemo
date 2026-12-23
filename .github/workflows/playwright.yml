@@ -32,7 +32,7 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Run tests
-        run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure
+        run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure --headless
 
       - name: Upload traces
         if: failure()
@@ -42,4 +42,3 @@ jobs:
           path: test-results/
           if-no-files-found: warn
           retention-days: 7
-          
