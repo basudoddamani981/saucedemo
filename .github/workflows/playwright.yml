@@ -51,8 +51,7 @@ jobs:
 
       # Step 7: Run Playwright tests in parallel
       - name: Run tests
-        run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure
-
+        run: pytest tests/ -n 2 --browser chromium --tracing retain-on-failure --html=reports/report.html --self-contained-html
       # Step 8: Upload traces when tests fail
       - name: Upload traces
         if: failure()
@@ -60,5 +59,14 @@ jobs:
         with:
           name: playwright-traces
           path: test-results/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: reports/report.html
           if-no-files-found: warn
           retention-days: 7
