@@ -5,7 +5,7 @@ def test_login(page: Page):
 
     page.goto("https://www.saucedemo.com/")
 
-    page.locator("#user-name").fill("wrong_user")
+    page.locator("#user-name").fill("standard_user")
     page.locator("#password").fill("secret_sauce")
 
     page.locator("#login-button").click()
